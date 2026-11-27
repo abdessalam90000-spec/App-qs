@@ -1,0 +1,33 @@
+{
+  "packageId": "ma.istishara.app",
+  "host": "istishara.vip.gensparksite.com",
+  "name": "استشارة أونلاين",
+  "launcherName": "استشارة",
+  "display": "standalone",
+  "themeColor": "#0f5132",
+  "themeColorDark": "#0b3d26",
+  "navigationColor": "#0f5132",
+  "backgroundColor": "#f6f7f5",
+  "startUrl": "/",
+  "iconUrl": "https://istishara.vip.gensparksite.com/static/icons/icon-512.png",
+  "maskableIconUrl": "https://istishara.vip.gensparksite.com/static/icons/maskable-512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    { "name": "استشارة جديدة", "shortName": "استشارة", "url": "/#/new", "chosenIconUrl": "https://istishara.vip.gensparksite.com/static/icons/icon-96.png" },
+    { "name": "المحادثات", "shortName": "محادثة", "url": "/#/consultations", "chosenIconUrl": "https://istishara.vip.gensparksite.com/static/icons/icon-96.png" }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://istishara.vip.gensparksite.com/static/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "enableNotifications": true,
+  "features": {},
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://istishara.vip.gensparksite.com/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}

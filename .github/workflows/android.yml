@@ -1,0 +1,73 @@
+name: Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["android/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Bubblewrap
+        run: npm i -g @bubblewrap/cli
+
+      - name: Generate Android project from TWA manifest
+        working-directory: android
+        run: |
+          bubblewrap init --manifest ./twa-manifest.json --directory ./app --skipPwaValidation || true
+          ls -la ./app
+
+      - name: Prepare keystore
+        working-directory: android/app
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > release.keystore
+            echo "SIGNED=1" >> $GITHUB_ENV
+          else
+            keytool -genkeypair -v -keystore release.keystore -alias istishara \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android \
+              -dname "CN=Istishara, OU=Legal, O=Istishara, L=Casablanca, C=MA"
+            echo "SIGNED=0" >> $GITHUB_ENV
+          fi
+
+      - name: Build APK / AAB
+        working-directory: android/app
+        run: |
+          chmod +x gradlew
+          if [ "$SIGNED" = "1" ]; then
+            ./gradlew assembleRelease bundleRelease \
+              -Pandroid.injected.signing.store.file=$PWD/release.keystore \
+              -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+              -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+              -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+          else
+            ./gradlew assembleDebug
+          fi
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p out
+          find android/app -name "*.apk" -exec cp {} out/ \;
+          find android/app -name "*.aab" -exec cp {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-artifacts
+          path: out/*

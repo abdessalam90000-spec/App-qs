@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دون اتصال — استشارة أونلاين</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; min-height: 100dvh;
+    display: grid; place-items: center; padding: 24px;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(900px 500px at 50% -10%, #126b5d, #082f29 65%);
+    color: #fff; text-align: center;
+  }
+  .box { max-width: 420px }
+  .seal {
+    width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 26px;
+    display: grid; place-items: center; font-size: 36px;
+    background: linear-gradient(150deg, #dcbb4d, #a8842a); color: #082f29;
+    box-shadow: 0 20px 44px -12px rgba(201, 162, 39, .55);
+  }
+  h1 { font-size: 22px; margin: 0 0 8px }
+  p { color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.9; margin: 0 0 20px }
+  button {
+    padding: 12px 26px; border: none; border-radius: 12px; cursor: pointer;
+    background: #fff; color: #0d4f45; font-weight: 800; font-size: 14px;
+    font-family: inherit;
+  }
+  .note { margin-top: 22px; font-size: 11.5px; color: rgba(255,255,255,.45) }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="seal">⚖</div>
+    <h1>لا يوجد اتصال بالشبكة</h1>
+    <p>أنت تستعمل التطبيق دون اتصال. الصفحات التي زرتها سابقاً متاحة،
+       وستُزامن أي تغييرات تلقائياً عند عودة الشبكة.</p>
+    <button onclick="location.reload()">إعادة المحاولة</button>
+    <div class="note">استشارة أونلاين — المكتب القانوني</div>
+  </div>
+  <script>
+    window.addEventListener('online', () => location.reload())
+  </script>
+</body>
+</html>
